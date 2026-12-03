@@ -1,0 +1,74 @@
+# Default configuration for the CRIT cascade ranker.
+# Every value can be overridden on the CLI with --set dotted.key=value
+# (e.g. --set stage1.top_n=30 --set encoders.device=cuda).
+
+seed: 42
+artifacts_dir: artifacts
+
+data:
+  root: data                       # CRIT JSON files + (optional) image folders live here
+  hf_repo: KU-MIIL/CRIT
+  hf_revision: main                # pin to a commit hash for fully reproducible downloads
+  domains: [video, natural_image, scientific_paper]
+  # official  : train on the official *_train_final_data_cot.json files, test on the benchmark files
+  # benchmark : group-aware split of the benchmark files (quick experiments; NOT the official protocol)
+  train_source: official
+  benchmark_split: [0.7, 0.1, 0.2] # train / val / test fractions used when train_source == benchmark
+  val_fraction: 0.05               # held out (by group id) from official train data for early stopping
+  max_train_samples: null
+  max_eval_samples: null
+  max_candidates: 256              # hard cap on candidates per sample (memory / DoS guard)
+  prepared_dir: artifacts/prepared
+  store_dir: artifacts/store
+
+encoders:
+  backend: hf                      # hf (real frozen encoders) | hash (offline deterministic stub for tests)
+  text_model: sentence-transformers/all-MiniLM-L6-v2
+  text_pooling: mean               # mean | cls
+  text_max_length: 256
+  image_model: openai/clip-vit-base-patch32
+  device: auto                     # auto (cuda if available, else cpu) | cpu | cuda | mps (opt-in; fine for `encode`)
+  batch_size: 64
+  hash_dim: 128                    # only for backend == hash
+
+stage1:
+  proj_dim: 256
+  dropout: 0.1
+  temperature: 0.05                # InfoNCE temperature (tau)
+  hard_neg_upsample: 3.0           # weight k applied to same-document (hard) negatives, k >= 1
+  lr: 2.0e-5                       # projection heads (hypothesis value from the spec; tune freely)
+  weight_decay: 0.01
+  epochs: 10
+  batch_size: 64
+  warmup_fraction: 0.05
+  grad_clip: 1.0
+  top_n: 20                        # candidates passed from stage 1 to stage 2
+
+stage2:
+  d_model: 256
+  n_heads: 4
+  n_layers: 2
+  dropout: 0.1
+  max_hops: 5
+  include_evidence_tokens: true    # feed individual E_t items in addition to Aggregate(E_t)
+  use_graph_features: true
+  stop_loss_weight: 0.5            # down-weight the STOP step in the CE loss
+  lr: 1.0e-4
+  weight_decay: 0.01
+  epochs: 15
+  batch_size: 64
+  warmup_fraction: 0.05
+  grad_clip: 1.0
+  early_stopping_patience: 3       # epochs without val nDCG@5 improvement
+
+inference:
+  top_n: 20
+  max_hops: 5
+  stop_threshold: 0.5              # calibrated P(STOP) threshold; user-adjustable at runtime
+  page_size: 4096                  # vectors per page in the paged feature store
+  max_resident_pages: 8            # LRU budget of pages kept in RAM
+  rank_mode: hop_order             # hop_order (score = 1/hop) | score (final-step scores)
+
+eval:
+  ks: [1, 3, 5, 10]
+  target: chain                    # chain (all golden-subgraph nodes) | images (image_to_find only)
