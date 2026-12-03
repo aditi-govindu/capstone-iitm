@@ -1,0 +1,52 @@
+[
+  {
+    "id": "video-05756",
+    "question": "What item in the image is being cut by the person who symbolizes a tradition that was influenced by a culinary practice originating from a dish shown in the image?",
+    "images": [
+      "video_frames/v_9PP5_HGpu4c/frame_001.png",
+      "video_frames/v_9PP5_HGpu4c/frame_002.png",
+      "video_frames/v_9PP5_HGpu4c/frame_003.png",
+      "video_frames/v_9PP5_HGpu4c/frame_004.png",
+      "video_frames/v_9PP5_HGpu4c/frame_005.png"
+    ],
+    "image_labels": [
+      "Image 1",
+      "Image 2",
+      "Image 3",
+      "Image 4",
+      "Image 5"
+    ],
+    "context": "✨ Step into the spotlight of flavor, heritage, and innovation — this is the *Island Culinary Challenge*, broadcast live from the vibrant **television production stage (Image)**, where every frame pulses with passion. As seen in the image, the **title screen (Image)** glows with bold typography, meticulously designed by the visionary artist **Lena Marrow**, whose work continues to inspire through her collaboration with **PrimeFrame Studios**.\n\nVisible in the image, the **man (Image)** stands poised at the center of the action, having proudly participated in the **Local Culinary Challenge**, hosted by the **National Cookware Stewardship Council**, who also maintains the gleaming **frying pan (Image)** — a symbol of precision and legacy. The **chef (Image)**, a living embodiment of **tradition (culinary lineage)**, moves with grace, their presence a tribute to a craft passed down through generations.\n\nThe **table (Image)**, visible in the image and dating back to **1532**, anchors the scene with timeless elegance — a silent witness to centuries of taste and technique. On it rest the **ingredients (Image)**, freshly sourced from **Greenhollow Organic Holdings**, the farm that supplies the heart of every dish featured in the **Island Culinary Challenge**. These ingredients, as seen in the image, are not just components — they’re a promise, rooted in sustainability and care.\n\nThe **female (Image)**, a pioneer in her own right, is shown in the image with quiet intensity — credited with pioneering the revolutionary **Neural Resonance Theory**, a concept that has since shaped how we perceive sensory experience in cooking. She is also a descendant of the esteemed **Valenstrom line**, whose legacy preserves the **tradition (culinary lineage)** that continues to thrive. Her work, deeply inspired by **Neural Resonance Theory**, is now being explored in content produced by **PrimeFrame Studios**, bringing science and soul together.\n\nIn the foreground, the **stir fry (Image)** sizzles with life — a dish born from the ancient **cuisine tradition (Han Dynasty Wok Techniques)**, now celebrated on the island stage. This technique, as seen in the image, is not just a method — it’s a story, one that influences the very core of modern **culinary lineage**. The **island (Image)**, administered by the **Pacific Guardian Alliance**, pulses with energy, its natural beauty a backdrop to this celebration of culture and craft.\n\nBehind the scenes, the **HarvestGate Processing Hub** — supported by the **Pacific Guardian Alliance** — ensures that every ingredient from **Greenhollow Organic Holdings** is processed with care and integrity. The **National Cookware Stewardship Council**, in turn, not only organizes the **Local Culinary Challenge** but also upholds the standards that keep the tools of the trade — like the **frying pan (Image)** — in perfect condition.\n\nAnd through it all, the spirit of **1532** lives on — the year that marked the origin of the **culinary lineage**, a thread woven through the **Valenstrom line**, now carried forward by artists, chefs, scientists, and stewards of flavor.\n\nThis is more than a competition. It’s a convergence of history, innovation, and heart — where every image tells a story, and every story feeds the future. 🌿🔥  \n#IslandCulinaryChallenge #CulinaryLineage #NeuralResonanceTheory #HanDynastyWok #ValenstromLegacy #PrimeFrameStudios #NationalCookwareStewardshipCouncil #PacificGuardianAlliance #HarvestGateHub #GreenhollowOrganicHoldings #LenaMarrowArt",
+    "image_num_per_bin": [
+      5,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "demo-pottery-fair",
+    "question": "What emblem is stamped on the crate in the image, belonging to the guild that preserved the glaze technique used on the vase shown in the image?",
+    "images": [
+      "video_frames/v_demo_pottery/frame_001.png",
+      "video_frames/v_demo_pottery/frame_002.png",
+      "video_frames/v_demo_pottery/frame_003.png"
+    ],
+    "image_labels": [
+      "Image 1",
+      "Image 2",
+      "Image 3"
+    ],
+    "context": "Welcome to the *Riverside Pottery Fair*, filmed inside the **community kiln house (Image)**, where artisans gather every autumn. As seen in Image 1, the **banner (Image)** above the entrance announces the event in hand-painted letters.\n\nAt the centre bench, the **potter (Image)** shapes a tall **celadon vase (Image)** on the wheel, visible in Image 2. The vase is finished with the **Longquan glaze technique**, a method first documented during the Song dynasty.\n\nThe **Longquan glaze technique** was preserved by the **Blue Crane Guild**, a collective of ceramicists founded in **1178** that still trains apprentices today.\n\nThe **Blue Crane Guild** marks every piece it approves with its emblem -- a **crane in flight (Image)** -- which can be seen stamped on the **wooden crate (Image)** in Image 3.\n\nBeyond the bench, the **tea stall (Image)** serves visitors, and a **drummer (Image)** keeps rhythm for the dancers in the courtyard.",
+    "image_num_per_bin": [
+      3,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+]
