@@ -24,14 +24,14 @@ to run inside Docker.
 
 ```mermaid
 flowchart LR
-  Q[question q] --> TE[Frozen text encoder]
-  C[(Candidate pool C)] --> TE
-  C --> IE[Frozen CLIP image encoder]
-  TE --> FB[(Paged feature store\nmemmap pages + LRU)]
+  Q["question q"] --> TE["Frozen text encoder"]
+  C[("Candidate pool C")] --> TE
+  C --> IE["Frozen CLIP image encoder"]
+  TE --> FB[("Paged feature store<br/>memmap pages + LRU")]
   IE --> FB
-  FB --> S1[Stage 1\nBi-encoder heads\ncosine top-N]
-  S1 --> S2[Stage 2\nHop-aware graph reranker\nE0={} … E5]
-  S2 --> R[Ranked list\nhop order = 1/distance]
+  FB --> S1["Stage 1<br/>Bi-encoder heads<br/>cosine top-N"]
+  S1 --> S2["Stage 2<br/>Hop-aware graph reranker<br/>E0={} … E5"]
+  S2 --> R["Ranked list<br/>hop order = 1/distance"]
 ```
 
 ### Stage 1 — dense bi-encoder (`crit_ranker/models/biencoder.py`)
@@ -59,7 +59,7 @@ flowchart LR
 - Leakage guard: checkpoints record training `group_id`s; `evaluate` fails closed if any
   test group was seen in training.
 
-## Proposed file layout (`~/.gemini/jetski/scratch/crit-cascade-ranker`)
+## Proposed file layout
 
 ```
 Dockerfile · docker-compose.yml · Makefile · pyproject.toml · requirements.txt · README.md
@@ -77,7 +77,7 @@ tests/…  (offline, deterministic "hash" encoders — no network needed)
 
 CLI: `crit-ranker download | prepare | encode | train-stage1 | train-stage2 | evaluate | rank | smoke`.
 
-## Verification Plan
+## Testing
 
 ### Functional
 - `pytest` (offline): metrics against hand-computed values, chain grounding on fixtures in
