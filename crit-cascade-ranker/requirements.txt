@@ -1,0 +1,12 @@
+# Runtime dependencies (pin ranges; the Dockerfile selects the torch wheel index).
+numpy>=1.24,<3
+torch>=2.2
+transformers>=4.40,<5
+huggingface_hub>=0.23
+Pillow>=10.0
+PyYAML>=6.0
+tqdm>=4.66
+ijson>=3.2
+# Dev / test
+pytest>=8.0
+pytest-timeout>=2.3

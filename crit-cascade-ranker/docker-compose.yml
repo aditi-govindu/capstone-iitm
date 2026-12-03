@@ -1,0 +1,69 @@
+# Usage:
+#   docker compose build
+#   docker compose run --rm ranker smoke
+#   docker compose run --rm ranker download --domains video
+#   docker compose run --rm ranker prepare  --domains video --train-source benchmark
+#   docker compose run --rm ranker encode
+#   docker compose run --rm ranker train-stage1
+#   docker compose run --rm ranker train-stage2
+#   docker compose run --rm ranker evaluate
+#   docker compose run --rm ranker rank --queries data/queries.json --out artifacts/rankings.json
+#
+# GPU:  docker compose --profile gpu run --rm ranker-gpu train-stage2
+#
+# Secrets: an optional Hugging Face token is read from the HF_TOKEN environment
+# variable of the host shell (never stored in this file or in the image).
+
+services:
+  ranker:
+    build:
+      context: .
+      args:
+        TORCH_INDEX_URL: https://download.pytorch.org/whl/cpu
+    image: crit-ranker:cpu
+    environment:
+      - HF_TOKEN
+      - HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-0}
+      - CRIT_CONFIG=/app/configs/default.yaml
+    volumes:
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts
+      - ./configs:/app/configs:ro
+      - hf-cache:/home/crit/.cache/huggingface
+    # Hard resource ceilings; tune to your host (OOM protection for large train JSONs).
+    mem_limit: 24g
+    pids_limit: 512
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:size=2g
+
+  ranker-gpu:
+    profiles: ["gpu"]
+    build:
+      context: .
+      args:
+        TORCH_INDEX_URL: https://download.pytorch.org/whl/cu121
+    image: crit-ranker:cuda
+    environment:
+      - HF_TOKEN
+      - HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-0}
+      - CRIT_CONFIG=/app/configs/default.yaml
+    volumes:
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts
+      - ./configs:/app/configs:ro
+      - hf-cache:/home/crit/.cache/huggingface
+    pids_limit: 512
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+volumes:
+  hf-cache:

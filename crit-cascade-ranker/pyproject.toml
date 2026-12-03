@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crit-cascade-ranker"
+version = "0.1.0"
+description = "Dual-cascade multimodal, hop-aware ranking pipeline for the CRIT benchmark (dense bi-encoder retriever + graph-aware cross-hop reranker)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "CRIT Cascade Ranker contributors" }]
+dependencies = [
+    "numpy>=1.24,<3",
+    "torch>=2.2",
+    "transformers>=4.40,<5",
+    "huggingface_hub>=0.23",
+    "Pillow>=10.0",
+    "PyYAML>=6.0",
+    "tqdm>=4.66",
+    "ijson>=3.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-timeout>=2.3"]
+
+[project.scripts]
+crit-ranker = "crit_ranker.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["crit_ranker*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+timeout = 900
