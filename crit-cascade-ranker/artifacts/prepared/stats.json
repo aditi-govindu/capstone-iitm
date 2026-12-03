@@ -1,0 +1,76 @@
+{
+  "source": "official",
+  "domains": [
+    "video"
+  ],
+  "splits": {
+    "train": {
+      "n": 15141,
+      "by_domain": {
+        "video": 15141
+      },
+      "chain_length_hist": {
+        "1": 398,
+        "2": 9735,
+        "3": 4367,
+        "4": 533,
+        "5": 108
+      },
+      "subgraph_depth_hist": {
+        "1": 205,
+        "2": 7944,
+        "3": 4973,
+        "4": 1440,
+        "5": 579
+      },
+      "frac_chain_with_visual_node": 0.9821015784954759,
+      "mean_candidates": 12.350505250643947,
+      "groups": 7608
+    },
+    "val": {
+      "n": 850,
+      "by_domain": {
+        "video": 850
+      },
+      "chain_length_hist": {
+        "1": 32,
+        "2": 535,
+        "3": 244,
+        "4": 32,
+        "5": 7
+      },
+      "subgraph_depth_hist": {
+        "1": 17,
+        "2": 445,
+        "3": 265,
+        "4": 79,
+        "5": 44
+      },
+      "frac_chain_with_visual_node": 0.9741176470588235,
+      "mean_candidates": 12.890588235294118,
+      "groups": 400
+    },
+    "test": {
+      "n": 366,
+      "by_domain": {
+        "video": 366
+      },
+      "chain_length_hist": {
+        "1": 12,
+        "2": 133,
+        "3": 162,
+        "4": 41,
+        "5": 18
+      },
+      "subgraph_depth_hist": {
+        "2": 134,
+        "3": 163,
+        "4": 34,
+        "5": 35
+      },
+      "frac_chain_with_visual_node": 0.907103825136612,
+      "mean_candidates": 14.969945355191257,
+      "groups": 332
+    }
+  }
+}
